@@ -16,6 +16,10 @@ the other libraries come from Homebrew. As nothing is downloaded as an app,
 macOS doesn't ask you to allow DSView on its first start, as it does for the
 disk image from DSView's releases.
 
+Building needs Apple's Command Line Tools. If yours are older than Homebrew
+wants, `brew install` stops and says how to update them; do that, then run it
+again.
+
 The app is installed as `$(brew --prefix)/opt/dsview/DSView.app`. To start it
 from Launchpad or the Applications folder, link it there (unless the
 `DSView.app` from the disk image is already there):
