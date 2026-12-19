@@ -29,9 +29,6 @@ jobs:
       - name: Trust this tap
         run: brew trust mrehkopf/dsview
 
-      - name: Check style
-        run: brew style mrehkopf/dsview
-
       - name: Build and install
         run: brew install --build-from-source --verbose mrehkopf/dsview/dsview
 
@@ -52,5 +49,11 @@ jobs:
           tar -xzf "$src" -C smoke --strip-components 1 '*/macos/smoke-test.sh'
           bash smoke/macos/smoke-test.sh "$(brew --prefix)/opt/dsview/DSView.app"
 
+      # After the build, so that a style problem doesn't hide a build one.
+      - name: Check style
+        if: ${{ !cancelled() }}
+        run: brew style mrehkopf/dsview
+
       - name: Audit
+        if: ${{ !cancelled() }}
         run: brew audit --formula mrehkopf/dsview/dsview

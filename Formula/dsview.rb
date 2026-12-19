@@ -11,10 +11,10 @@ class Dsview < Formula
   depends_on "boost" => :build
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
-  depends_on :macos
   depends_on "fftw"
   depends_on "glib"
   depends_on "libusb"
+  depends_on :macos
   depends_on "python@3.13"
   depends_on "qtbase"
   depends_on "qtsvg"
@@ -68,6 +68,7 @@ class Dsview < Formula
       60.times do
         up = quiet_system ctl, "-s", sock, "devices"
         break if up
+
         sleep 1
       end
       assert up, "DSView's control socket never answered:\n#{log.read}"
