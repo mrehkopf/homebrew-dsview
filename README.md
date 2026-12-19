@@ -20,12 +20,20 @@ Building needs Apple's Command Line Tools. If yours are older than Homebrew
 wants, `brew install` stops and says how to update them; do that, then run it
 again.
 
-The app is installed as `$(brew --prefix)/opt/dsview/DSView.app`. To start it
-from Launchpad or the Applications folder, link it there (unless the
-`DSView.app` from the disk image is already there):
+The app is installed as `$(brew --prefix)/opt/dsview/DSView.app`. To have it
+in Applications, link it there. If the disk image's `DSView.app` is in
+Applications, delete it first.
 
 ```sh
 ln -sfn "$(brew --prefix)/opt/dsview/DSView.app" /Applications/DSView.app
+```
+
+The link keeps pointing at the current version after `brew upgrade`, and Finder
+and the Dock open it, but Spotlight may not list it. A copy shows up in
+Spotlight too, but has to be made again after each upgrade:
+
+```sh
+cp -R "$(brew --prefix)/opt/dsview/DSView.app" /Applications/
 ```
 
 `DSView` and `dsview-ctl` are on your `PATH` as well.
