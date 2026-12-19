@@ -29,8 +29,9 @@ jobs:
       - name: Trust this tap
         run: brew trust mrehkopf/dsview
 
+      # As users install it: there are no bottles, so Homebrew builds it.
       - name: Build and install
-        run: brew install --build-from-source --verbose mrehkopf/dsview/dsview
+        run: brew install --verbose mrehkopf/dsview/dsview
 
       - name: Check linkage
         run: |
@@ -42,12 +43,14 @@ jobs:
 
       # DSView's own smoke test, from the same source: the demo device
       # captures and exports VCD, and an I2C decode gives annotations.
+      # Unpacked outside the tap, which brew style checks.
       - name: Run DSView's smoke test
         run: |
           src=$(brew --cache --build-from-source mrehkopf/dsview/dsview)
-          mkdir smoke
-          tar -xzf "$src" -C smoke --strip-components 1 '*/macos/smoke-test.sh'
-          bash smoke/macos/smoke-test.sh "$(brew --prefix)/opt/dsview/DSView.app"
+          smoke=$RUNNER_TEMP/smoke
+          mkdir -p "$smoke"
+          tar -xzf "$src" -C "$smoke" --strip-components 1 '*/macos/smoke-test.sh'
+          bash "$smoke/macos/smoke-test.sh" "$(brew --prefix)/opt/dsview/DSView.app"
 
       # After the build, so that a style problem doesn't hide a build one.
       - name: Check style
