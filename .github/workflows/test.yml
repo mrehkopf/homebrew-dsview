@@ -1,0 +1,56 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    # Weekly, to notice when an update of Homebrew's packages breaks the build.
+    - cron: "23 5 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Build and test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        # The oldest macOS DSView supports, and GitHub's newest.
+        os: [macos-15, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Set up Homebrew
+        uses: Homebrew/actions/setup-homebrew@main
+
+      # Homebrew 6 runs a third-party tap's code only once it is trusted.
+      - name: Trust this tap
+        run: brew trust mrehkopf/dsview
+
+      - name: Check style
+        run: brew style mrehkopf/dsview
+
+      - name: Build and install
+        run: brew install --build-from-source --verbose mrehkopf/dsview/dsview
+
+      - name: Check linkage
+        run: |
+          brew linkage --test mrehkopf/dsview/dsview
+          otool -L "$(brew --prefix)/opt/dsview/DSView.app/Contents/MacOS/DSView"
+
+      - name: Run the formula's test
+        run: brew test --verbose mrehkopf/dsview/dsview
+
+      # DSView's own smoke test, from the same source: the demo device
+      # captures and exports VCD, and an I2C decode gives annotations.
+      - name: Run DSView's smoke test
+        run: |
+          src=$(brew --cache --build-from-source mrehkopf/dsview/dsview)
+          mkdir smoke
+          tar -xzf "$src" -C smoke --strip-components 1 '*/macos/smoke-test.sh'
+          bash smoke/macos/smoke-test.sh "$(brew --prefix)/opt/dsview/DSView.app"
+
+      - name: Audit
+        run: brew audit --formula mrehkopf/dsview/dsview

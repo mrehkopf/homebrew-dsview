@@ -1,0 +1,44 @@
+# DSView for Homebrew
+
+A [Homebrew](https://brew.sh) tap for [DSView](https://github.com/mrehkopf/DSView),
+the software for DreamSourceLab logic analyzers and oscilloscopes, in the
+mrehkopf fork (logic analyzer stacking, search, a control interface and native
+Apple Silicon support).
+
+## Install
+
+```sh
+brew install mrehkopf/dsview/dsview
+```
+
+Homebrew builds DSView on your Mac, which takes a few minutes; Qt, Python and
+the other libraries come from Homebrew. As nothing is downloaded as an app,
+macOS doesn't ask you to allow DSView on its first start, as it does for the
+disk image from DSView's releases.
+
+The app is installed as `$(brew --prefix)/opt/dsview/DSView.app`. To start it
+from Launchpad or the Applications folder, link it there (unless the
+`DSView.app` from the disk image is already there):
+
+```sh
+ln -sfn "$(brew --prefix)/opt/dsview/DSView.app" /Applications/DSView.app
+```
+
+`DSView` and `dsview-ctl` are on your `PATH` as well.
+
+`brew upgrade` updates it. To build the newest commit on DSView's master branch
+instead of the version pinned here:
+
+```sh
+brew install --HEAD mrehkopf/dsview/dsview
+brew upgrade --fetch-HEAD mrehkopf/dsview/dsview   # later, to update
+```
+
+DSView needs macOS 15 (Sequoia) or later. CI builds and tests the formula on
+Apple Silicon with macOS 15 and GitHub's newest macOS.
+
+## Contributing
+
+Problems with the formula or installing through Homebrew are welcome here, as
+issues or pull requests; CI builds and tests every pull request. Problems with
+DSView itself go to [mrehkopf/DSView](https://github.com/mrehkopf/DSView/issues).
