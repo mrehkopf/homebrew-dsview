@@ -28,9 +28,9 @@ Applications, delete it first.
 ln -sfn "$(brew --prefix)/opt/dsview/DSView.app" /Applications/DSView.app
 ```
 
-The link keeps pointing at the current version after `brew upgrade`, and Finder
-and the Dock open it, but Spotlight may not list it. A copy shows up in
-Spotlight too, but has to be made again after each upgrade:
+The link keeps pointing at the current version after `brew upgrade`, and
+Spotlight finds it on macOS 27. If Spotlight doesn't list it on your Mac, copy
+the app instead, and again after each upgrade:
 
 ```sh
 cp -R "$(brew --prefix)/opt/dsview/DSView.app" /Applications/

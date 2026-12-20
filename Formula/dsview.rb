@@ -49,7 +49,6 @@ class Dsview < Formula
       To have it in Applications, link it there (delete the disk image's
       DSView.app there first, if it is there):
         ln -sfn #{opt_prefix}/DSView.app /Applications/DSView.app
-      Spotlight may not list the link; see the tap's README for a copy instead.
     EOS
   end
 
